@@ -1,20 +1,48 @@
-# Switch 2 Language
+# Switch 2 Language Selector
 
-Place `switch2-language.nro` in `sdmc:/switch/` and launch it from hbmenu.
-One menu covers all 18 languages. The current language is selected on startup
-when recognized. Opening the menu does not change any settings.
+Choose from **18 system language options** on a Japanese Nintendo Switch 2.
+This version replaces the separate launcher for each language with an
+interactive menu. Launching the app opens the menu without changing any settings.
 
-- Use the D-pad or a stick to select a language, then press A to apply.
-- Press + to exit without applying.
-- Alternatively, tap a language, then tap Apply or Exit. Controller input was
-  unreliable on earlier kaiHEN setups. Both input paths need hardware testing.
+## Install
 
-The app writes through `setsysSetLanguageCode` and checks the result with
-`setGetLanguageCode`. A matching readback shows a success screen with the
-verified language. Selecting the current language shows a no-change message
-without writing. Press + or tap Exit to close either screen. Errors stay on
-the menu for retry.
-Reboot to check persistence. Select Japanese (ja) to switch back.
+Copy `switch2-language.nro` to `sdmc:/switch/` and open **Switch 2 Language**
+from hbmenu. If you're upgrading, you no longer need the old per-language NROs.
+
+## Change the system language
+
+The menu highlights the current language when recognized. To switch to
+Simplified Chinese, for example, select **Chinese (Simplified)** (`zh-Hans`)
+and press **A**. To switch back, select **Japanese** (`ja`) and apply it.
+
+| Action | Controller | Touchscreen |
+| --- | --- | --- |
+| Select a language | D-pad or either stick | Tap a language |
+| Apply the selection | A | Tap **Apply** |
+| Exit from either screen | + | Tap **Exit** |
+
+After writing the setting, the app reads it back. If it matches, the screen
+shows **Language saved and verified** and the new language. Selecting the
+current language skips the write. Both messages stay on screen until you
+exit. There is no countdown. If a change fails, the menu shows an error
+so you can retry.
+
+Reboot to check that the setting persists. Controller input was unreliable
+on earlier kaiHEN setups. Both input methods still need hardware testing.
+
+## Language menu
+
+| Left column | Code | Right column | Code |
+| --- | --- | --- | --- |
+| Japanese | `ja` | French | `fr` |
+| Chinese (Simplified) | `zh-Hans` | French (Canada) | `fr-CA` |
+| Chinese (Traditional) | `zh-Hant` | German | `de` |
+| Korean | `ko` | Italian | `it` |
+| English (US) | `en-US` | Dutch | `nl` |
+| English (UK) | `en-GB` | Polish | `pl` |
+| Spanish (Spain) | `es` | Portuguese | `pt` |
+| Spanish (Latin America) | `es-419` | Portuguese (Brazil) | `pt-BR` |
+| Thai | `th` | Russian | `ru` |
 
 ## Build
 
